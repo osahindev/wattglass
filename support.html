@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Wattglass</title>
+<style>
+  :root { color-scheme: light dark; --fg: #16181d; --muted: #5b6270; --bg: #fbfbfd; --card: #ffffff; --line: #e3e5ea; --accent: #b36b00; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f2f3f5; --muted: #a3a9b5; --bg: #0e1014; --card: #171a21; --line: #2a2e38; --accent: #ffc24a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+  .brand { font-weight: 700; letter-spacing: 0.02em; }
+  .brand span { color: var(--muted); font-weight: 400; margin-inline-start: 8px; }
+  nav a { color: var(--accent); text-decoration: none; margin-inline-start: 16px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 36px 0 8px; }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 20px 0; }
+  a { color: var(--accent); }
+  section[lang] { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+  section[lang]:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">WATTGLASS<span>Power widget for Mac</span></div>
+  <nav><a href="#en">English</a><a href="#tr">Türkçe</a></nav>
+</header>
+
+<section lang="en" id="en">
+<h1>Support</h1>
+<p>Something not working, or a question about a reading? Write to us.</p>
+<div class="card">Email: <a href="mailto:osahin@outlook.com">osahin@outlook.com</a><br>
+<span class="muted">Writing in English or Turkish is equally fine.</span></div>
+
+<h2>How do I move, hide or quit Wattglass?</h2>
+<p>Drag the widget to move it. Right-click it, or click the bolt icon in the menu bar, for the menu:
+show or hide the widget, pick a mode, open Settings, or quit. Double-click the widget to switch
+between the compact line and the full widget.</p>
+
+<h2>How often do the readings update?</h2>
+<p>Processor load follows the interval you choose in Settings (1, 2 or 5 seconds). Power readings arrive
+as often as your Mac publishes them, which ranges from every second to about once a minute. The label
+above the graph tells you which: "last 60 sec" or "last 10 min".</p>
+
+<h2>There is no watt reading on my Mac</h2>
+<p>Power readings come from the Mac's battery system, so they are available on MacBooks. On a Mac without
+a battery, Wattglass shows what the Mac does provide, such as processor load.</p>
+
+<h2>Why is "System draw" a few watts off from another tool?</h2>
+<p>While an adapter is connected, Wattglass shows the adapter's input minus what goes into the battery,
+so the two parts always add up to the adapter figure. Other tools may measure at a different point.</p>
+
+<h2>Advanced mode shows fewer rows than in the pictures</h2>
+<p>Advanced mode lists only the readings your Mac provides. A reading that is not available is left out
+rather than shown as a dash.</p>
+</section>
+
+<section lang="tr" id="tr">
+<h1>Destek</h1>
+<p>Çalışmayan bir şey mi var, ya da bir değerle ilgili sorunuz mu? Bize yazın.</p>
+<div class="card">E-posta: <a href="mailto:osahin@outlook.com">osahin@outlook.com</a><br>
+<span class="muted">Türkçe ya da İngilizce yazabilirsiniz.</span></div>
+
+<h2>Wattglass'ı nasıl taşır, gizler ya da kapatırım?</h2>
+<p>Taşımak için widget'ı sürükleyin. Menü için widget'a sağ tıklayın ya da menü çubuğundaki şimşek
+simgesine tıklayın: widget'ı gösterip gizleyebilir, mod seçebilir, Ayarlar'ı açabilir ya da uygulamadan
+çıkabilirsiniz. Widget'a çift tıklamak, tek satırlık küçük görünüm ile tam görünüm arasında geçiş yapar.</p>
+
+<h2>Değerler ne sıklıkla güncellenir?</h2>
+<p>İşlemci yükü, Ayarlar'da seçtiğiniz aralığı izler (1, 2 ya da 5 saniye). Güç değerleri ise Mac'inizin
+yayımladığı sıklıkta gelir; bu, saniyede bir ile yaklaşık dakikada bir arasında değişir. Grafiğin
+üstündeki etiket hangisi olduğunu söyler: "son 60 sn." ya da "son 10 dk.".</p>
+
+<h2>Mac'imde watt değeri görünmüyor</h2>
+<p>Güç değerleri Mac'in pil sisteminden gelir, bu yüzden MacBook'larda bulunur. Pili olmayan bir Mac'te
+Wattglass, Mac'in sağladığı değerleri (örneğin işlemci yükünü) gösterir.</p>
+
+<h2>"Sistem tüketimi" başka bir araçtan neden birkaç watt farklı?</h2>
+<p>Adaptör takılıyken Wattglass, adaptörden gelen güçten pile gideni çıkararak gösterir; böylece iki
+parça her zaman adaptör değerine eşit olur. Başka araçlar farklı bir noktadan ölçüyor olabilir.</p>
+
+<h2>Gelişmiş mod, görsellerdekinden daha az satır gösteriyor</h2>
+<p>Gelişmiş mod yalnızca Mac'inizin sağladığı değerleri listeler. Okunamayan bir değer çizgi olarak
+gösterilmez, hiç eklenmez.</p>
+</section>
+
+</main>
+</body>
+</html>
