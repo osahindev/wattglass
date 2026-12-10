@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wattglass: Mac için watt ve pil göstergesi widget&#x27;ı</title>
+<meta name="description" content="Wattglass, Mac&#x27;inizin kaç watt çektiğini, adaptörden gelen gücü, pil akışını ve işlemci yükünü küçük, saydam bir widget&#x27;ta ve menü çubuğunda gösterir.">
+<link rel="canonical" href="https://osahindev.github.io/wattglass/tr/">
+<link rel="alternate" hreflang="en" href="https://osahindev.github.io/wattglass/">
+<link rel="alternate" hreflang="tr" href="https://osahindev.github.io/wattglass/tr/">
+<link rel="alternate" hreflang="x-default" href="https://osahindev.github.io/wattglass/">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#0e1014">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wattglass">
+<meta property="og:title" content="Wattglass: Mac için watt ve pil göstergesi widget&#x27;ı">
+<meta property="og:description" content="Wattglass, Mac&#x27;inizin kaç watt çektiğini, adaptörden gelen gücü, pil akışını ve işlemci yükünü küçük, saydam bir widget&#x27;ta ve menü çubuğunda gösterir.">
+<meta property="og:url" content="https://osahindev.github.io/wattglass/tr/">
+<meta property="og:image" content="https://osahindev.github.io/wattglass/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wattglass: Mac için watt ve pil göstergesi widget&#x27;ı">
+<meta name="twitter:description" content="Wattglass, Mac&#x27;inizin kaç watt çektiğini, adaptörden gelen gücü, pil akışını ve işlemci yükünü küçük, saydam bir widget&#x27;ta ve menü çubuğunda gösterir.">
+<meta name="twitter:image" content="https://osahindev.github.io/wattglass/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Wattglass",
+  "description": "Wattglass, Mac'inizin kaç watt çektiğini, adaptörden gelen gücü, pil akışını ve işlemci yükünü küçük, saydam bir widget'ta ve menü çubuğunda gösterir.",
+  "url": "https://osahindev.github.io/wattglass/tr/",
+  "image": "https://osahindev.github.io/wattglass/og.jpg",
+  "screenshot": [
+    "https://osahindev.github.io/wattglass/shots/tr-1.jpg",
+    "https://osahindev.github.io/wattglass/shots/tr-2.jpg",
+    "https://osahindev.github.io/wattglass/shots/tr-3.jpg",
+    "https://osahindev.github.io/wattglass/shots/tr-4.jpg"
+  ],
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14.0 or later",
+  "softwareVersion": "1.0",
+  "inLanguage": "tr",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root { color-scheme: light dark; --fg: #16181d; --muted: #5b6270; --bg: #fbfbfd; --card: #ffffff; --line: #e3e5ea; --accent: #b36b00; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f2f3f5; --muted: #a3a9b5; --bg: #0e1014; --card: #171a21; --line: #2a2e38; --accent: #ffc24a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.02em; }
+  .brand img { border-radius: 7px; }
+  .brand span { color: var(--muted); font-weight: 400; }
+  nav a, footer a { color: var(--accent); text-decoration: none; margin-inline-start: 16px; }
+  h1 { font-size: 44px; line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.01em; }
+  h2 { font-size: 14px; letter-spacing: 0.08em; color: var(--muted); margin: 44px 0 10px; }
+  .lead { font-size: 20px; line-height: 1.5; margin: 0 0 12px; }
+  .soon { color: var(--muted); margin: 0 0 36px; }
+  ul { margin: 0; padding-inline-start: 22px; }
+  li { margin: 6px 0; }
+  figure { margin: 0 0 28px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+  footer a { margin-inline-start: 0; margin-inline-end: 20px; }
+  @media (max-width: 560px) { h1 { font-size: 34px; } main { padding-top: 28px; } header { margin-bottom: 36px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><img src="../icon-64.png" width="32" height="32" alt="">WATTGLASS<span>Mac için güç widget&#x27;ı</span></div>
+  <nav><a href="../" hreflang="en">English</a></nav>
+</header>
+<h1>Mac&#x27;iniz gerçekte kaç watt çekiyor?</h1>
+<p class="lead">Wattglass, Mac&#x27;inizin şu anda ne kadar güç kullandığını masaüstünüzdeki küçük, saydam bir widget&#x27;ta ve menü çubuğunda gösterir.</p>
+<p class="soon">Yakında Mac App Store&#x27;da. Ücretsiz. macOS 14 veya sonrası gerekir.</p>
+<figure>
+  <img src="../shots/tr-1.jpg" width="1280" height="800" alt="Mac&#x27;iniz gerçekte kaç watt çekiyor? Sistem tüketimi, adaptörden gelen güç ve pil akışı her an gözünüzün önünde.">
+</figure>
+<h2>NELER GÖRÜRSÜNÜZ</h2>
+<ul>
+  <li>Watt cinsinden sistem tüketimi ve son değerlerin grafiği</li>
+  <li>Adaptörden gelen güç (watt, volt, amper) ve bunun Mac ile pil arasında nasıl paylaşıldığı</li>
+  <li>Pil düzeyi, watt cinsinden şarj ya da tüketim, kalan süre, dolmasına kalan süre ve şarj döngüsü</li>
+  <li>Tüm çekirdeklerdeki işlemci yükü</li>
+  <li>Zayıf bir adaptöre pilin destek verdiği anlar</li>
+</ul>
+<h2>ÜÇ MOD</h2>
+<ul>
+  <li>Küçük: watt, güç kaynağı ve işlemci yükü tek satırda</li>
+  <li>Standart: tam widget</li>
+  <li>Gelişmiş (isteğe bağlı): sıcaklıkları, fan hızını, ekran kartı yükünü, bellek kullanımını ve ısı durumunu ekler</li>
+</ul>
+<h2>SİZE GÖRE AYARLAYIN</h2>
+<ul>
+  <li>Ayarlanabilir arka plan saydamlığı ve bulanıklığı</li>
+  <li>Diğer pencerelerin üstünde ya da masaüstünde, tüm Spaces alanlarında</li>
+  <li>İstediğiniz yere sürükleyin, yerine kilitleyin ya da gizleyip yalnızca menü çubuğundaki değeri kullanın</li>
+  <li>Oturum açılışında başlatma</li>
+</ul>
+<h2>HAFİF VE GİZLİ</h2>
+<ul>
+  <li>Hafiftir: genellikle işlemcinin %1&#x27;inden azını ve yaklaşık 25 MB bellek kullanır. Ekran uykudayken durur</li>
+  <li>Hesap, analiz ve ağ erişimi yok: hiçbir şey Mac&#x27;inizden dışarı çıkmaz</li>
+  <li>14 dilde kullanılabilir</li>
+</ul>
+<h2>BİLMENİZDE FAYDA VAR</h2>
+<ul>
+  <li>Hangi değerlerin görüneceği Mac&#x27;e göre değişir: pil değerleri için MacBook gerekir; Mac&#x27;inizde bulunmayan bir sensör gösterilmez.</li>
+  <li>Güç değerleri canlı sensörü olan Mac&#x27;lerde her saniye, diğerlerinde yaklaşık dakikada bir güncellenir. Grafiğin üstündeki etiket hangisi olduğunu söyler.</li>
+</ul>
+<h2>EKRAN GÖRÜNTÜLERİ</h2>
+<figure>
+  <img src="../shots/tr-2.jpg" width="1280" height="800" loading="lazy" alt="Pilde de aynı netlik. Pilden çekilen güç, kalan süre ve şarj döngüsü; widget&#x27;ta ya da menü çubuğunda.">
+  <figcaption>Pilde de aynı netlik. Pilden çekilen güç, kalan süre ve şarj döngüsü; widget&#x27;ta ya da menü çubuğunda.</figcaption>
+</figure>
+<figure>
+  <img src="../shots/tr-3.jpg" width="1280" height="800" loading="lazy" alt="İstediğinizde daha fazla ayrıntı. Gelişmiş mod; sıcaklıkları, fan hızını, GPU yükünü ve bellek kullanımını ekler.">
+  <figcaption>İstediğinizde daha fazla ayrıntı. Gelişmiş mod; sıcaklıkları, fan hızını, GPU yükünü ve bellek kullanımını ekler.</figcaption>
+</figure>
+<figure>
+  <img src="../shots/tr-4.jpg" width="1280" height="800" loading="lazy" alt="Size göre ayarlayın. Üç boyut, ayarlanabilir saydamlık; masaüstünde ya da pencerelerin üstünde.">
+  <figcaption>Size göre ayarlayın. Üç boyut, ayarlanabilir saydamlık; masaüstünde ya da pencerelerin üstünde.</figcaption>
+</figure>
+<footer>
+  <a href="../support.html#tr">Destek</a><a href="../privacy.html#tr">Gizlilik</a>
+</footer>
+</main>
+</body>
+</html>

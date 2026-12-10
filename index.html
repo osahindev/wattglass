@@ -3,26 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wattglass — Power widget for Mac</title>
+<title>Wattglass: watt and battery monitor widget for Mac</title>
+<meta name="description" content="Wattglass shows how many watts your Mac draws, what the adapter delivers, battery flow and processor load in a small transparent widget and in the menu bar.">
+<link rel="canonical" href="https://osahindev.github.io/wattglass/">
+<link rel="alternate" hreflang="en" href="https://osahindev.github.io/wattglass/">
+<link rel="alternate" hreflang="tr" href="https://osahindev.github.io/wattglass/tr/">
+<link rel="alternate" hreflang="x-default" href="https://osahindev.github.io/wattglass/">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0e1014">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wattglass">
+<meta property="og:title" content="Wattglass: watt and battery monitor widget for Mac">
+<meta property="og:description" content="Wattglass shows how many watts your Mac draws, what the adapter delivers, battery flow and processor load in a small transparent widget and in the menu bar.">
+<meta property="og:url" content="https://osahindev.github.io/wattglass/">
+<meta property="og:image" content="https://osahindev.github.io/wattglass/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wattglass: watt and battery monitor widget for Mac">
+<meta name="twitter:description" content="Wattglass shows how many watts your Mac draws, what the adapter delivers, battery flow and processor load in a small transparent widget and in the menu bar.">
+<meta name="twitter:image" content="https://osahindev.github.io/wattglass/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Wattglass",
+  "description": "Wattglass shows how many watts your Mac draws, what the adapter delivers, battery flow and processor load in a small transparent widget and in the menu bar.",
+  "url": "https://osahindev.github.io/wattglass/",
+  "image": "https://osahindev.github.io/wattglass/og.jpg",
+  "screenshot": [
+    "https://osahindev.github.io/wattglass/shots/en-1.jpg",
+    "https://osahindev.github.io/wattglass/shots/en-2.jpg",
+    "https://osahindev.github.io/wattglass/shots/en-3.jpg",
+    "https://osahindev.github.io/wattglass/shots/en-4.jpg"
+  ],
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14.0 or later",
+  "softwareVersion": "1.0",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 <style>
-  :root { color-scheme: light dark; --fg: #16181d; --muted: #5b6270; --bg: #fbfbfd; --accent: #b36b00; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #f2f3f5; --muted: #a3a9b5; --bg: #0e1014; --accent: #ffc24a; } }
+  :root { color-scheme: light dark; --fg: #16181d; --muted: #5b6270; --bg: #fbfbfd; --card: #ffffff; --line: #e3e5ea; --accent: #b36b00; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f2f3f5; --muted: #a3a9b5; --bg: #0e1014; --card: #171a21; --line: #2a2e38; --accent: #ffc24a; } }
+  * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 96px 24px; }
-  .brand { font-weight: 700; letter-spacing: 0.02em; color: var(--muted); }
-  h1 { font-size: 40px; line-height: 1.15; margin: 12px 0 16px; }
-  p { margin: 0 0 12px; }
-  .muted { color: var(--muted); }
-  a { color: var(--accent); text-decoration: none; margin-inline-end: 20px; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.02em; }
+  .brand img { border-radius: 7px; }
+  .brand span { color: var(--muted); font-weight: 400; }
+  nav a, footer a { color: var(--accent); text-decoration: none; margin-inline-start: 16px; }
+  h1 { font-size: 44px; line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.01em; }
+  h2 { font-size: 14px; letter-spacing: 0.08em; color: var(--muted); margin: 44px 0 10px; }
+  .lead { font-size: 20px; line-height: 1.5; margin: 0 0 12px; }
+  .soon { color: var(--muted); margin: 0 0 36px; }
+  ul { margin: 0; padding-inline-start: 22px; }
+  li { margin: 6px 0; }
+  figure { margin: 0 0 28px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+  footer a { margin-inline-start: 0; margin-inline-end: 20px; }
+  @media (max-width: 560px) { h1 { font-size: 34px; } main { padding-top: 28px; } header { margin-bottom: 36px; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="brand">WATTGLASS</div>
-  <h1>See what your Mac really draws.</h1>
-  <p>A small transparent widget that shows system power, adapter input, battery flow and processor load.</p>
-  <p class="muted" lang="tr">Sistem tüketimini, adaptörden gelen gücü, pil akışını ve işlemci yükünü gösteren küçük, saydam bir widget.</p>
-  <p style="margin-top: 28px"><a href="support.html">Support · Destek</a><a href="privacy.html">Privacy · Gizlilik</a></p>
+<header>
+  <div class="brand"><img src="icon-64.png" width="32" height="32" alt="">WATTGLASS<span>Power widget for Mac</span></div>
+  <nav><a href="tr/" hreflang="tr">Türkçe</a></nav>
+</header>
+<h1>See what your Mac really draws</h1>
+<p class="lead">Wattglass shows how much power your Mac is using right now, in a small transparent widget on your desktop and in the menu bar.</p>
+<p class="soon">Coming soon to the Mac App Store. Free. Requires macOS 14 or later.</p>
+<figure>
+  <img src="shots/en-1.jpg" width="1280" height="800" alt="See what your Mac really draws. System power, adapter input and battery flow, always in view.">
+</figure>
+<h2>WHAT YOU SEE</h2>
+<ul>
+  <li>System draw in watts, with a graph of recent readings</li>
+  <li>Adapter input in watts, volts and amps, and how it splits between your Mac and the battery</li>
+  <li>Battery level, charge or drain in watts, time remaining, time until full and charge cycles</li>
+  <li>Processor load across all cores</li>
+  <li>When a weak adapter is being helped out by the battery</li>
+</ul>
+<h2>THREE MODES</h2>
+<ul>
+  <li>Compact: one line with watts, power source and processor load</li>
+  <li>Standard: the full widget</li>
+  <li>Advanced (optional): adds temperatures, fan speed, graphics load, memory use and thermal state</li>
+</ul>
+<h2>MAKE IT YOURS</h2>
+<ul>
+  <li>Adjustable background opacity and blur</li>
+  <li>Above other windows or on the desktop, on every Space</li>
+  <li>Drag it anywhere, lock it in place, or hide it and keep only the menu bar reading</li>
+  <li>Launch at login</li>
+</ul>
+<h2>LIGHT AND PRIVATE</h2>
+<ul>
+  <li>Light on resources: typically under 1% of the processor and about 25 MB of memory. Pauses while the display sleeps</li>
+  <li>No account, no analytics, no network access: nothing leaves your Mac</li>
+  <li>Available in 14 languages</li>
+</ul>
+<h2>GOOD TO KNOW</h2>
+<ul>
+  <li>Which readings appear depends on the Mac: battery figures need a MacBook, and a sensor your Mac does not have is simply left out.</li>
+  <li>Power readings update every second on Macs with live sensors and about once a minute otherwise. The label above the graph tells you which.</li>
+</ul>
+<h2>SCREENSHOTS</h2>
+<figure>
+  <img src="shots/en-2.jpg" width="1280" height="800" loading="lazy" alt="Just as clear on battery. Battery drain, time remaining and charge cycles, in a widget or in the menu bar.">
+  <figcaption>Just as clear on battery. Battery drain, time remaining and charge cycles, in a widget or in the menu bar.</figcaption>
+</figure>
+<figure>
+  <img src="shots/en-3.jpg" width="1280" height="800" loading="lazy" alt="More detail when you want it. Advanced mode adds temperatures, fan speed, GPU load and memory use.">
+  <figcaption>More detail when you want it. Advanced mode adds temperatures, fan speed, GPU load and memory use.</figcaption>
+</figure>
+<figure>
+  <img src="shots/en-4.jpg" width="1280" height="800" loading="lazy" alt="Make it yours. Three sizes, adjustable transparency, on the desktop or above your windows.">
+  <figcaption>Make it yours. Three sizes, adjustable transparency, on the desktop or above your windows.</figcaption>
+</figure>
+<footer>
+  <a href="support.html#en">Support</a><a href="privacy.html#en">Privacy</a>
+</footer>
 </main>
 </body>
 </html>
